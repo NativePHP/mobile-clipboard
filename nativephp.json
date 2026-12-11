@@ -29,5 +29,34 @@
             "pods": []
         }
     },
-    "events": []
+    "events": [],
+    "supernative": {
+        "label": "Clipboard",
+        "description": "Copies text for pasting elsewhere",
+        "provider": "NativePHP\\Clipboard\\ClipboardServiceProvider",
+        "free": true,
+        "values": [],
+        "actions": [
+            {
+                "key": "copy",
+                "label": "Copy to the clipboard",
+                "group": "Copy",
+                "params": [
+                    {
+                        "name": "text",
+                        "label": "Text to copy",
+                        "type": "text",
+                        "tokens": true
+                    }
+                ],
+                "result": null,
+                "permission": null,
+                "run": "\\NativePHP\\Clipboard\\Facades\\Clipboard::writeText($p['text'] ?? '')"
+            }
+        ],
+        "permissions": {
+            "ios": {},
+            "android": []
+        }
+    }
 }
